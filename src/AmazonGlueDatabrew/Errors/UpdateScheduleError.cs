@@ -1,0 +1,92 @@
+using System;
+using System.Diagnostics.CodeAnalysis;
+using System.Threading.Tasks;
+using AmazonGlueDatabrew.Core.ErrorResponse;
+using AmazonGlueDatabrew.Core.Models;
+using AmazonGlueDatabrew.Models;
+
+namespace AmazonGlueDatabrew.Errors;
+
+public sealed class UpdateScheduleError : ApiError
+{
+    private readonly Optional<ResourceNotFoundException> _resourceNotFoundExceptionValue;
+
+    private readonly Optional<ServiceQuotaExceededException> _serviceQuotaExceededExceptionValue;
+
+    private readonly Optional<ValidationExceptionModel> _validationExceptionModelValue;
+
+    private UpdateScheduleError(Optional<ResourceNotFoundException> resourceNotFoundExceptionValue,
+        Optional<ServiceQuotaExceededException> serviceQuotaExceededExceptionValue,
+        Optional<ValidationExceptionModel> validationExceptionModelValue,
+        Optional<RawError> fallback) : base(fallback)
+    {
+        _resourceNotFoundExceptionValue = resourceNotFoundExceptionValue;
+        _serviceQuotaExceededExceptionValue = serviceQuotaExceededExceptionValue;
+        _validationExceptionModelValue = validationExceptionModelValue;
+    }
+
+    private static UpdateScheduleError AsResourceNotFoundException(ResourceNotFoundException value) =>
+        new(Optional<ResourceNotFoundException>.Some(value), default, default, default);
+
+    private static UpdateScheduleError AsServiceQuotaExceededException(ServiceQuotaExceededException value) =>
+        new(default, Optional<ServiceQuotaExceededException>.Some(value), default, default);
+
+    private static UpdateScheduleError AsValidationExceptionModel(ValidationExceptionModel value) =>
+        new(default, default, Optional<ValidationExceptionModel>.Some(value), default);
+
+    private static UpdateScheduleError AsFallback(RawError value) =>
+        new(default, default, default, Optional<RawError>.Some(value));
+
+    public bool TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value) =>
+        _resourceNotFoundExceptionValue.TryGetValue(out value);
+
+    public bool TryGetServiceQuotaExceededException([NotNullWhen(true)] out ServiceQuotaExceededException? value) =>
+        _serviceQuotaExceededExceptionValue.TryGetValue(out value);
+
+    public bool TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value) =>
+        _validationExceptionModelValue.TryGetValue(out value);
+
+    public TResult Match<TResult>(Func<ResourceNotFoundException, TResult> onResourceNotFoundException,
+        Func<ServiceQuotaExceededException, TResult> onServiceQuotaExceededException,
+        Func<ValidationExceptionModel, TResult> onValidationExceptionModel,
+        Func<RawError, TResult> otherwise) =>
+        this switch
+        {
+            _ when TryGetResourceNotFoundException(
+                out var resourceNotFoundExceptionValue) => onResourceNotFoundException(resourceNotFoundExceptionValue),
+            _ when TryGetServiceQuotaExceededException(
+                out var serviceQuotaExceededExceptionValue) => onServiceQuotaExceededException(
+                serviceQuotaExceededExceptionValue),
+            _ when TryGetValidationExceptionModel(out var validationExceptionModelValue) => onValidationExceptionModel(
+                validationExceptionModelValue),
+            _ when TryGetRawError(out var fallback) => otherwise(fallback),
+            _ => throw new InvalidOperationException($"{nameof(UpdateScheduleError)} holds no value.")
+        };
+
+    public void Match(Action<ResourceNotFoundException> onResourceNotFoundException,
+        Action<ServiceQuotaExceededException> onServiceQuotaExceededException,
+        Action<ValidationExceptionModel> onValidationExceptionModel,
+        Action<RawError> otherwise)
+    {
+        if (TryGetResourceNotFoundException(out var resourceNotFoundExceptionValue)) onResourceNotFoundException(
+            resourceNotFoundExceptionValue);
+        else if (TryGetServiceQuotaExceededException(
+            out var serviceQuotaExceededExceptionValue)) onServiceQuotaExceededException(
+            serviceQuotaExceededExceptionValue);
+        else if (TryGetValidationExceptionModel(out var validationExceptionModelValue)) onValidationExceptionModel(
+            validationExceptionModelValue);
+        else if (TryGetRawError(out var fallback)) otherwise(fallback);
+        else throw new InvalidOperationException($"{nameof(UpdateScheduleError)} holds no value.");
+    }
+
+    private static Task<UpdateScheduleError> Create(FailedResponse response) =>
+        response.StatusCode switch
+        {
+            400 => response.Json<ValidationExceptionModel>().As(AsValidationExceptionModel),
+            402 => response.Json<ServiceQuotaExceededException>().As(AsServiceQuotaExceededException),
+            404 => response.Json<ResourceNotFoundException>().As(AsResourceNotFoundException),
+            _ => response.RawBody().As(AsFallback)
+        };
+
+    internal static ApiErrorResponse<UpdateScheduleError> Response { get; } = new(Create);
+}
