@@ -54,6 +54,32 @@ public sealed class Recipeversions
             cancellationToken);
 
     /// <summary>
+    /// Delete Recipe Version
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="DeleteRecipeVersionResponse"/> of <see cref="DeleteRecipeVersion2Error"/> instance.</returns>
+    /// <remarks>
+    /// Deletes a single version of a DataBrew recipe.
+    /// </remarks>
+    public Task<ApiResult<DeleteRecipeVersionResponse, DeleteRecipeVersion2Error>> DeleteRecipeVersion2AsResult(DeleteRecipeVersion2Request request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/recipes/{Name}/recipeVersion/{RecipeVersion}"),
+            [new TemplateParam("Name", request.Name), new TemplateParam("RecipeVersion", request.RecipeVersion)],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Delete,
+            EmptyBody.Instance,
+            JsonResponse.Create<DeleteRecipeVersionResponse>(),
+            DeleteRecipeVersion2Error.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// List Recipe Versions
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -68,6 +94,36 @@ public sealed class Recipeversions
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/recipeVersions"),
+            [],
+            [
+                new Param("name", request.Name),
+                new Param("maxResults", request.MaxResults),
+                new Param("nextToken", request.NextToken),
+            ],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<ListRecipeVersionsResponse>(),
+            ListRecipeVersionsError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// List Recipe Versions
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ListRecipeVersionsResponse"/> of <see cref="ListRecipeVersionsError"/> instance.</returns>
+    /// <remarks>
+    /// Lists the versions of a particular DataBrew recipe, except for LATEST_WORKING.
+    /// </remarks>
+    public Task<ApiResult<ListRecipeVersionsResponse, ListRecipeVersionsError>> ListRecipeVersionsAsResult(ListRecipeVersionsRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/recipeVersions"),
             [],
             [

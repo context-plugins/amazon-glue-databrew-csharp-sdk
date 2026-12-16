@@ -54,6 +54,32 @@ public sealed class RecipeJobs
             cancellationToken);
 
     /// <summary>
+    /// Create Recipe Job
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="CreateRecipeJobResponse"/> of <see cref="CreateRecipeJobError"/> instance.</returns>
+    /// <remarks>
+    /// Creates a new job to transform input data, using steps defined in an existing Glue DataBrew recipe
+    /// </remarks>
+    public Task<ApiResult<CreateRecipeJobResponse, CreateRecipeJobError>> CreateRecipeJobAsResult(CreateRecipeJobRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/recipeJobs"),
+            [],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Post,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<CreateRecipeJobResponse>(),
+            CreateRecipeJobError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Update Recipe Job
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -68,6 +94,32 @@ public sealed class RecipeJobs
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/recipeJobs/{Name}"),
+            [new TemplateParam("Name", request.Name)],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Put,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<UpdateRecipeJobResponse>(),
+            UpdateRecipeJobError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Update Recipe Job
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="UpdateRecipeJobResponse"/> of <see cref="UpdateRecipeJobError"/> instance.</returns>
+    /// <remarks>
+    /// Modifies the definition of an existing DataBrew recipe job.
+    /// </remarks>
+    public Task<ApiResult<UpdateRecipeJobResponse, UpdateRecipeJobError>> UpdateRecipeJobAsResult(UpdateRecipeJobRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/recipeJobs/{Name}"),
             [new TemplateParam("Name", request.Name)],
             [],

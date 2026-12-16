@@ -1,6 +1,6 @@
 # Reference
 
-Every operation below is shown in its throwing form. On an error status it throws `ApiException<TError>` — the status code, headers, content type and the operation's error type, `RawError` (the raw body) when the spec declares none — and where an operation offers an `…AsResult` sibling, that sibling returns `ApiResult<TResponse, TError>` instead. A request that produces no usable response surfaces as `SdkConnectionException` or `SdkTimeoutException`, a body that does not match the documented response type as `ResponseDeserializationException`, and a required credential that is not configured, or one that cannot be applied, as `AuthSchemeException`; all of them derive from `SdkException` and name the failed call. See [README → Error Handling](README.md#error-handling).
+Every operation below is shown in its throwing form. On an error status it throws `ApiException<TError>` — the status code, headers, content type and the operation's error type, `RawError` (the raw body) when the spec declares none — and every operation's `…AsResult` sibling returns `ApiResult<TResponse, TError>` instead. A request that produces no usable response surfaces as `SdkConnectionException` or `SdkTimeoutException`, a body that does not match the documented response type as `ResponseDeserializationException`, and a required credential that is not configured, or one that cannot be applied, as `AuthSchemeException`; all of them derive from `SdkException` and name the failed call. See [README → Error Handling](README.md#error-handling).
 
 Every operation also takes an optional `RequestOptions`, after its request record when it has one. It changes the timeout, the number of retries, the headers, the log level or the hooks for that one call. See [README → Per-request options](README.md#per-request-options).
 
@@ -49,6 +49,30 @@ catch (ApiException<CreateDatasetError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Datasets.CreateDatasetAsResult(new CreateDatasetRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateDatasetResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -67,6 +91,8 @@ catch (ApiException<CreateDatasetError> ex)
 **OnSuccess**: <code>[CreateDatasetResponse](src/AmazonGlueDatabrew/Models/CreateDatasetResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonGlueDatabrew/Core/Exceptions/ApiException.cs)&lt;[CreateDatasetError](src/AmazonGlueDatabrew/Errors/CreateDatasetError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateDatasetResponse, CreateDatasetError&gt;&gt; CreateDatasetAsResult(CreateDatasetRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -115,6 +141,30 @@ catch (ApiException<DeleteDatasetError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Datasets.DeleteDatasetAsResult(new DeleteDatasetRequest { Name = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DeleteDatasetResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -133,6 +183,8 @@ catch (ApiException<DeleteDatasetError> ex)
 **OnSuccess**: <code>[DeleteDatasetResponse](src/AmazonGlueDatabrew/Models/DeleteDatasetResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonGlueDatabrew/Core/Exceptions/ApiException.cs)&lt;[DeleteDatasetError](src/AmazonGlueDatabrew/Errors/DeleteDatasetError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DeleteDatasetResponse, DeleteDatasetError&gt;&gt; DeleteDatasetAsResult(DeleteDatasetRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -181,6 +233,30 @@ catch (ApiException<DescribeDatasetError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Datasets.DescribeDatasetAsResult(new DescribeDatasetRequest { Name = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DescribeDatasetResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -199,6 +275,8 @@ catch (ApiException<DescribeDatasetError> ex)
 **OnSuccess**: <code>[DescribeDatasetResponse](src/AmazonGlueDatabrew/Models/DescribeDatasetResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonGlueDatabrew/Core/Exceptions/ApiException.cs)&lt;[DescribeDatasetError](src/AmazonGlueDatabrew/Errors/DescribeDatasetError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DescribeDatasetResponse, DescribeDatasetError&gt;&gt; DescribeDatasetAsResult(DescribeDatasetRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -247,6 +325,30 @@ catch (ApiException<ListDatasetsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Datasets.ListDatasetsAsResult(new ListDatasetsRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListDatasetsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -265,6 +367,8 @@ catch (ApiException<ListDatasetsError> ex)
 **OnSuccess**: <code>[ListDatasetsResponse](src/AmazonGlueDatabrew/Models/ListDatasetsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonGlueDatabrew/Core/Exceptions/ApiException.cs)&lt;[ListDatasetsError](src/AmazonGlueDatabrew/Errors/ListDatasetsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListDatasetsResponse, ListDatasetsError&gt;&gt; ListDatasetsAsResult(ListDatasetsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -313,6 +417,30 @@ catch (ApiException<UpdateDatasetError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Datasets.UpdateDatasetAsResult(new UpdateDatasetRequest { Name = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UpdateDatasetResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -331,6 +459,8 @@ catch (ApiException<UpdateDatasetError> ex)
 **OnSuccess**: <code>[UpdateDatasetResponse](src/AmazonGlueDatabrew/Models/UpdateDatasetResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonGlueDatabrew/Core/Exceptions/ApiException.cs)&lt;[UpdateDatasetError](src/AmazonGlueDatabrew/Errors/UpdateDatasetError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UpdateDatasetResponse, UpdateDatasetError&gt;&gt; UpdateDatasetAsResult(UpdateDatasetRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -383,6 +513,30 @@ catch (ApiException<DeleteJobError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Jobs.DeleteJobAsResult(new DeleteJobRequest { Name = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DeleteJobResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -401,6 +555,8 @@ catch (ApiException<DeleteJobError> ex)
 **OnSuccess**: <code>[DeleteJobResponse](src/AmazonGlueDatabrew/Models/DeleteJobResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonGlueDatabrew/Core/Exceptions/ApiException.cs)&lt;[DeleteJobError](src/AmazonGlueDatabrew/Errors/DeleteJobError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DeleteJobResponse, DeleteJobError&gt;&gt; DeleteJobAsResult(DeleteJobRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -449,6 +605,30 @@ catch (ApiException<DescribeJobError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Jobs.DescribeJobAsResult(new DescribeJobRequest { Name = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DescribeJobResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -467,6 +647,8 @@ catch (ApiException<DescribeJobError> ex)
 **OnSuccess**: <code>[DescribeJobResponse](src/AmazonGlueDatabrew/Models/DescribeJobResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonGlueDatabrew/Core/Exceptions/ApiException.cs)&lt;[DescribeJobError](src/AmazonGlueDatabrew/Errors/DescribeJobError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DescribeJobResponse, DescribeJobError&gt;&gt; DescribeJobAsResult(DescribeJobRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -519,6 +701,34 @@ catch (ApiException<DescribeJobRunError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Jobs.DescribeJobRunAsResult(new DescribeJobRunRequest
+{
+    Name = "some example string",
+    RunId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DescribeJobRunResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -537,6 +747,8 @@ catch (ApiException<DescribeJobRunError> ex)
 **OnSuccess**: <code>[DescribeJobRunResponse](src/AmazonGlueDatabrew/Models/DescribeJobRunResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonGlueDatabrew/Core/Exceptions/ApiException.cs)&lt;[DescribeJobRunError](src/AmazonGlueDatabrew/Errors/DescribeJobRunError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DescribeJobRunResponse, DescribeJobRunError&gt;&gt; DescribeJobRunAsResult(DescribeJobRunRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -585,6 +797,30 @@ catch (ApiException<ListJobRunsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Jobs.ListJobRunsAsResult(new ListJobRunsRequest { Name = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListJobRunsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -603,6 +839,8 @@ catch (ApiException<ListJobRunsError> ex)
 **OnSuccess**: <code>[ListJobRunsResponse](src/AmazonGlueDatabrew/Models/ListJobRunsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonGlueDatabrew/Core/Exceptions/ApiException.cs)&lt;[ListJobRunsError](src/AmazonGlueDatabrew/Errors/ListJobRunsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListJobRunsResponse, ListJobRunsError&gt;&gt; ListJobRunsAsResult(ListJobRunsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -651,6 +889,30 @@ catch (ApiException<ListJobsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Jobs.ListJobsAsResult(new ListJobsRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListJobsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -669,6 +931,8 @@ catch (ApiException<ListJobsError> ex)
 **OnSuccess**: <code>[ListJobsResponse](src/AmazonGlueDatabrew/Models/ListJobsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonGlueDatabrew/Core/Exceptions/ApiException.cs)&lt;[ListJobsError](src/AmazonGlueDatabrew/Errors/ListJobsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListJobsResponse, ListJobsError&gt;&gt; ListJobsAsResult(ListJobsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -717,6 +981,30 @@ catch (ApiException<StartJobRunError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Jobs.StartJobRunAsResult(new StartJobRunRequest { Name = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type StartJobRunResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -735,6 +1023,8 @@ catch (ApiException<StartJobRunError> ex)
 **OnSuccess**: <code>[StartJobRunResponse](src/AmazonGlueDatabrew/Models/StartJobRunResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonGlueDatabrew/Core/Exceptions/ApiException.cs)&lt;[StartJobRunError](src/AmazonGlueDatabrew/Errors/StartJobRunError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;StartJobRunResponse, StartJobRunError&gt;&gt; StartJobRunAsResult(StartJobRunRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -787,6 +1077,34 @@ catch (ApiException<StopJobRunError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Jobs.StopJobRunAsResult(new StopJobRunRequest
+{
+    Name = "some example string",
+    RunId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type StopJobRunResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -805,6 +1123,8 @@ catch (ApiException<StopJobRunError> ex)
 **OnSuccess**: <code>[StopJobRunResponse](src/AmazonGlueDatabrew/Models/StopJobRunResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonGlueDatabrew/Core/Exceptions/ApiException.cs)&lt;[StopJobRunError](src/AmazonGlueDatabrew/Errors/StopJobRunError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;StopJobRunResponse, StopJobRunError&gt;&gt; StopJobRunAsResult(StopJobRunRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -857,6 +1177,30 @@ catch (ApiException<CreateProfileJobError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ProfileJobs.CreateProfileJobAsResult(new CreateProfileJobRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateProfileJobResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -875,6 +1219,8 @@ catch (ApiException<CreateProfileJobError> ex)
 **OnSuccess**: <code>[CreateProfileJobResponse](src/AmazonGlueDatabrew/Models/CreateProfileJobResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonGlueDatabrew/Core/Exceptions/ApiException.cs)&lt;[CreateProfileJobError](src/AmazonGlueDatabrew/Errors/CreateProfileJobError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateProfileJobResponse, CreateProfileJobError&gt;&gt; CreateProfileJobAsResult(CreateProfileJobRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -926,6 +1272,33 @@ catch (ApiException<UpdateProfileJobError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ProfileJobs.UpdateProfileJobAsResult(new UpdateProfileJobRequest
+{
+    Name = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UpdateProfileJobResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -944,6 +1317,8 @@ catch (ApiException<UpdateProfileJobError> ex)
 **OnSuccess**: <code>[UpdateProfileJobResponse](src/AmazonGlueDatabrew/Models/UpdateProfileJobResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonGlueDatabrew/Core/Exceptions/ApiException.cs)&lt;[UpdateProfileJobError](src/AmazonGlueDatabrew/Errors/UpdateProfileJobError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UpdateProfileJobResponse, UpdateProfileJobError&gt;&gt; UpdateProfileJobAsResult(UpdateProfileJobRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -996,6 +1371,30 @@ catch (ApiException<CreateProjectError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Projects.CreateProjectAsResult(new CreateProjectRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateProjectResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1014,6 +1413,8 @@ catch (ApiException<CreateProjectError> ex)
 **OnSuccess**: <code>[CreateProjectResponse](src/AmazonGlueDatabrew/Models/CreateProjectResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonGlueDatabrew/Core/Exceptions/ApiException.cs)&lt;[CreateProjectError](src/AmazonGlueDatabrew/Errors/CreateProjectError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateProjectResponse, CreateProjectError&gt;&gt; CreateProjectAsResult(CreateProjectRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1062,6 +1463,30 @@ catch (ApiException<DeleteProjectError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Projects.DeleteProjectAsResult(new DeleteProjectRequest { Name = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DeleteProjectResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1080,6 +1505,8 @@ catch (ApiException<DeleteProjectError> ex)
 **OnSuccess**: <code>[DeleteProjectResponse](src/AmazonGlueDatabrew/Models/DeleteProjectResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonGlueDatabrew/Core/Exceptions/ApiException.cs)&lt;[DeleteProjectError](src/AmazonGlueDatabrew/Errors/DeleteProjectError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DeleteProjectResponse, DeleteProjectError&gt;&gt; DeleteProjectAsResult(DeleteProjectRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1128,6 +1555,30 @@ catch (ApiException<DescribeProjectError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Projects.DescribeProjectAsResult(new DescribeProjectRequest { Name = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DescribeProjectResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1146,6 +1597,8 @@ catch (ApiException<DescribeProjectError> ex)
 **OnSuccess**: <code>[DescribeProjectResponse](src/AmazonGlueDatabrew/Models/DescribeProjectResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonGlueDatabrew/Core/Exceptions/ApiException.cs)&lt;[DescribeProjectError](src/AmazonGlueDatabrew/Errors/DescribeProjectError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DescribeProjectResponse, DescribeProjectError&gt;&gt; DescribeProjectAsResult(DescribeProjectRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1194,6 +1647,30 @@ catch (ApiException<ListProjectsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Projects.ListProjectsAsResult(new ListProjectsRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListProjectsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1212,6 +1689,8 @@ catch (ApiException<ListProjectsError> ex)
 **OnSuccess**: <code>[ListProjectsResponse](src/AmazonGlueDatabrew/Models/ListProjectsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonGlueDatabrew/Core/Exceptions/ApiException.cs)&lt;[ListProjectsError](src/AmazonGlueDatabrew/Errors/ListProjectsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListProjectsResponse, ListProjectsError&gt;&gt; ListProjectsAsResult(ListProjectsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1263,6 +1742,33 @@ catch (ApiException<SendProjectSessionActionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Projects.SendProjectSessionActionAsResult(new SendProjectSessionActionRequest
+{
+    Name = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type SendProjectSessionActionResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1281,6 +1787,8 @@ catch (ApiException<SendProjectSessionActionError> ex)
 **OnSuccess**: <code>[SendProjectSessionActionResponse](src/AmazonGlueDatabrew/Models/SendProjectSessionActionResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonGlueDatabrew/Core/Exceptions/ApiException.cs)&lt;[SendProjectSessionActionError](src/AmazonGlueDatabrew/Errors/SendProjectSessionActionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;SendProjectSessionActionResponse, SendProjectSessionActionError&gt;&gt; SendProjectSessionActionAsResult(SendProjectSessionActionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1332,6 +1840,33 @@ catch (ApiException<StartProjectSessionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Projects.StartProjectSessionAsResult(new StartProjectSessionRequest
+{
+    Name = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type StartProjectSessionResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1350,6 +1885,8 @@ catch (ApiException<StartProjectSessionError> ex)
 **OnSuccess**: <code>[StartProjectSessionResponse](src/AmazonGlueDatabrew/Models/StartProjectSessionResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonGlueDatabrew/Core/Exceptions/ApiException.cs)&lt;[StartProjectSessionError](src/AmazonGlueDatabrew/Errors/StartProjectSessionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;StartProjectSessionResponse, StartProjectSessionError&gt;&gt; StartProjectSessionAsResult(StartProjectSessionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1398,6 +1935,30 @@ catch (ApiException<UpdateProjectError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Projects.UpdateProjectAsResult(new UpdateProjectRequest { Name = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UpdateProjectResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1416,6 +1977,8 @@ catch (ApiException<UpdateProjectError> ex)
 **OnSuccess**: <code>[UpdateProjectResponse](src/AmazonGlueDatabrew/Models/UpdateProjectResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonGlueDatabrew/Core/Exceptions/ApiException.cs)&lt;[UpdateProjectError](src/AmazonGlueDatabrew/Errors/UpdateProjectError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UpdateProjectResponse, UpdateProjectError&gt;&gt; UpdateProjectAsResult(UpdateProjectRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1468,6 +2031,30 @@ catch (ApiException<CreateRecipeJobError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.RecipeJobs.CreateRecipeJobAsResult(new CreateRecipeJobRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateRecipeJobResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1486,6 +2073,8 @@ catch (ApiException<CreateRecipeJobError> ex)
 **OnSuccess**: <code>[CreateRecipeJobResponse](src/AmazonGlueDatabrew/Models/CreateRecipeJobResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonGlueDatabrew/Core/Exceptions/ApiException.cs)&lt;[CreateRecipeJobError](src/AmazonGlueDatabrew/Errors/CreateRecipeJobError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateRecipeJobResponse, CreateRecipeJobError&gt;&gt; CreateRecipeJobAsResult(CreateRecipeJobRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1534,6 +2123,33 @@ catch (ApiException<UpdateRecipeJobError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.RecipeJobs.UpdateRecipeJobAsResult(new UpdateRecipeJobRequest
+{
+    Name = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UpdateRecipeJobResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1552,6 +2168,8 @@ catch (ApiException<UpdateRecipeJobError> ex)
 **OnSuccess**: <code>[UpdateRecipeJobResponse](src/AmazonGlueDatabrew/Models/UpdateRecipeJobResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonGlueDatabrew/Core/Exceptions/ApiException.cs)&lt;[UpdateRecipeJobError](src/AmazonGlueDatabrew/Errors/UpdateRecipeJobError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UpdateRecipeJobResponse, UpdateRecipeJobError&gt;&gt; UpdateRecipeJobAsResult(UpdateRecipeJobRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1607,6 +2225,33 @@ catch (ApiException<BatchDeleteRecipeVersionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Recipes.BatchDeleteRecipeVersionAsResult(new BatchDeleteRecipeVersionRequest
+{
+    Name = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type BatchDeleteRecipeVersionResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1625,6 +2270,8 @@ catch (ApiException<BatchDeleteRecipeVersionError> ex)
 **OnSuccess**: <code>[BatchDeleteRecipeVersionResponse](src/AmazonGlueDatabrew/Models/BatchDeleteRecipeVersionResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonGlueDatabrew/Core/Exceptions/ApiException.cs)&lt;[BatchDeleteRecipeVersionError](src/AmazonGlueDatabrew/Errors/BatchDeleteRecipeVersionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;BatchDeleteRecipeVersionResponse, BatchDeleteRecipeVersionError&gt;&gt; BatchDeleteRecipeVersionAsResult(BatchDeleteRecipeVersionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1673,6 +2320,30 @@ catch (ApiException<CreateRecipeError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Recipes.CreateRecipeAsResult(new CreateRecipeRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateRecipeResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1691,6 +2362,8 @@ catch (ApiException<CreateRecipeError> ex)
 **OnSuccess**: <code>[CreateRecipeResponse](src/AmazonGlueDatabrew/Models/CreateRecipeResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonGlueDatabrew/Core/Exceptions/ApiException.cs)&lt;[CreateRecipeError](src/AmazonGlueDatabrew/Errors/CreateRecipeError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateRecipeResponse, CreateRecipeError&gt;&gt; CreateRecipeAsResult(CreateRecipeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1743,6 +2416,34 @@ catch (ApiException<DeleteRecipeVersionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Recipes.DeleteRecipeVersionAsResult(new DeleteRecipeVersionRequest
+{
+    Name = "some example string",
+    RecipeVersion = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DeleteRecipeVersionResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1761,6 +2462,8 @@ catch (ApiException<DeleteRecipeVersionError> ex)
 **OnSuccess**: <code>[DeleteRecipeVersionResponse](src/AmazonGlueDatabrew/Models/DeleteRecipeVersionResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonGlueDatabrew/Core/Exceptions/ApiException.cs)&lt;[DeleteRecipeVersionError](src/AmazonGlueDatabrew/Errors/DeleteRecipeVersionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DeleteRecipeVersionResponse, DeleteRecipeVersionError&gt;&gt; DeleteRecipeVersionAsResult(DeleteRecipeVersionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1809,6 +2512,30 @@ catch (ApiException<DescribeRecipeError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Recipes.DescribeRecipeAsResult(new DescribeRecipeRequest { Name = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DescribeRecipeResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1827,6 +2554,8 @@ catch (ApiException<DescribeRecipeError> ex)
 **OnSuccess**: <code>[DescribeRecipeResponse](src/AmazonGlueDatabrew/Models/DescribeRecipeResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonGlueDatabrew/Core/Exceptions/ApiException.cs)&lt;[DescribeRecipeError](src/AmazonGlueDatabrew/Errors/DescribeRecipeError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DescribeRecipeResponse, DescribeRecipeError&gt;&gt; DescribeRecipeAsResult(DescribeRecipeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1875,6 +2604,30 @@ catch (ApiException<ListRecipesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Recipes.ListRecipesAsResult(new ListRecipesRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListRecipesResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1893,6 +2646,8 @@ catch (ApiException<ListRecipesError> ex)
 **OnSuccess**: <code>[ListRecipesResponse](src/AmazonGlueDatabrew/Models/ListRecipesResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonGlueDatabrew/Core/Exceptions/ApiException.cs)&lt;[ListRecipesError](src/AmazonGlueDatabrew/Errors/ListRecipesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListRecipesResponse, ListRecipesError&gt;&gt; ListRecipesAsResult(ListRecipesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1941,6 +2696,30 @@ catch (ApiException<PublishRecipeError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Recipes.PublishRecipeAsResult(new PublishRecipeRequest { Name = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type PublishRecipeResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1959,6 +2738,8 @@ catch (ApiException<PublishRecipeError> ex)
 **OnSuccess**: <code>[PublishRecipeResponse](src/AmazonGlueDatabrew/Models/PublishRecipeResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonGlueDatabrew/Core/Exceptions/ApiException.cs)&lt;[PublishRecipeError](src/AmazonGlueDatabrew/Errors/PublishRecipeError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;PublishRecipeResponse, PublishRecipeError&gt;&gt; PublishRecipeAsResult(PublishRecipeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2007,6 +2788,30 @@ catch (ApiException<UpdateRecipeError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Recipes.UpdateRecipeAsResult(new UpdateRecipeRequest { Name = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UpdateRecipeResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2025,6 +2830,8 @@ catch (ApiException<UpdateRecipeError> ex)
 **OnSuccess**: <code>[UpdateRecipeResponse](src/AmazonGlueDatabrew/Models/UpdateRecipeResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonGlueDatabrew/Core/Exceptions/ApiException.cs)&lt;[UpdateRecipeError](src/AmazonGlueDatabrew/Errors/UpdateRecipeError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UpdateRecipeResponse, UpdateRecipeError&gt;&gt; UpdateRecipeAsResult(UpdateRecipeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2081,6 +2888,34 @@ catch (ApiException<DeleteRecipeVersion2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Recipeversions.DeleteRecipeVersion2AsResult(new DeleteRecipeVersion2Request
+{
+    Name = "some example string",
+    RecipeVersion = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DeleteRecipeVersionResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2099,6 +2934,8 @@ catch (ApiException<DeleteRecipeVersion2Error> ex)
 **OnSuccess**: <code>[DeleteRecipeVersionResponse](src/AmazonGlueDatabrew/Models/DeleteRecipeVersionResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonGlueDatabrew/Core/Exceptions/ApiException.cs)&lt;[DeleteRecipeVersion2Error](src/AmazonGlueDatabrew/Errors/DeleteRecipeVersion2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DeleteRecipeVersionResponse, DeleteRecipeVersion2Error&gt;&gt; DeleteRecipeVersion2AsResult(DeleteRecipeVersion2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2150,6 +2987,33 @@ catch (ApiException<ListRecipeVersionsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Recipeversions.ListRecipeVersionsAsResult(new ListRecipeVersionsRequest
+{
+    Name = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListRecipeVersionsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2168,6 +3032,8 @@ catch (ApiException<ListRecipeVersionsError> ex)
 **OnSuccess**: <code>[ListRecipeVersionsResponse](src/AmazonGlueDatabrew/Models/ListRecipeVersionsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonGlueDatabrew/Core/Exceptions/ApiException.cs)&lt;[ListRecipeVersionsError](src/AmazonGlueDatabrew/Errors/ListRecipeVersionsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListRecipeVersionsResponse, ListRecipeVersionsError&gt;&gt; ListRecipeVersionsAsResult(ListRecipeVersionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2220,6 +3086,30 @@ catch (ApiException<CreateRulesetError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Rulesets.CreateRulesetAsResult(new CreateRulesetRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateRulesetResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2238,6 +3128,8 @@ catch (ApiException<CreateRulesetError> ex)
 **OnSuccess**: <code>[CreateRulesetResponse](src/AmazonGlueDatabrew/Models/CreateRulesetResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonGlueDatabrew/Core/Exceptions/ApiException.cs)&lt;[CreateRulesetError](src/AmazonGlueDatabrew/Errors/CreateRulesetError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateRulesetResponse, CreateRulesetError&gt;&gt; CreateRulesetAsResult(CreateRulesetRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2286,6 +3178,30 @@ catch (ApiException<DeleteRulesetError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Rulesets.DeleteRulesetAsResult(new DeleteRulesetRequest { Name = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DeleteRulesetResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2304,6 +3220,8 @@ catch (ApiException<DeleteRulesetError> ex)
 **OnSuccess**: <code>[DeleteRulesetResponse](src/AmazonGlueDatabrew/Models/DeleteRulesetResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonGlueDatabrew/Core/Exceptions/ApiException.cs)&lt;[DeleteRulesetError](src/AmazonGlueDatabrew/Errors/DeleteRulesetError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DeleteRulesetResponse, DeleteRulesetError&gt;&gt; DeleteRulesetAsResult(DeleteRulesetRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2352,6 +3270,30 @@ catch (ApiException<DescribeRulesetError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Rulesets.DescribeRulesetAsResult(new DescribeRulesetRequest { Name = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DescribeRulesetResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2370,6 +3312,8 @@ catch (ApiException<DescribeRulesetError> ex)
 **OnSuccess**: <code>[DescribeRulesetResponse](src/AmazonGlueDatabrew/Models/DescribeRulesetResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonGlueDatabrew/Core/Exceptions/ApiException.cs)&lt;[DescribeRulesetError](src/AmazonGlueDatabrew/Errors/DescribeRulesetError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DescribeRulesetResponse, DescribeRulesetError&gt;&gt; DescribeRulesetAsResult(DescribeRulesetRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2418,6 +3362,30 @@ catch (ApiException<ListRulesetsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Rulesets.ListRulesetsAsResult(new ListRulesetsRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListRulesetsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2436,6 +3404,8 @@ catch (ApiException<ListRulesetsError> ex)
 **OnSuccess**: <code>[ListRulesetsResponse](src/AmazonGlueDatabrew/Models/ListRulesetsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonGlueDatabrew/Core/Exceptions/ApiException.cs)&lt;[ListRulesetsError](src/AmazonGlueDatabrew/Errors/ListRulesetsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListRulesetsResponse, ListRulesetsError&gt;&gt; ListRulesetsAsResult(ListRulesetsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2484,6 +3454,30 @@ catch (ApiException<UpdateRulesetError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Rulesets.UpdateRulesetAsResult(new UpdateRulesetRequest { Name = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UpdateRulesetResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2502,6 +3496,8 @@ catch (ApiException<UpdateRulesetError> ex)
 **OnSuccess**: <code>[UpdateRulesetResponse](src/AmazonGlueDatabrew/Models/UpdateRulesetResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonGlueDatabrew/Core/Exceptions/ApiException.cs)&lt;[UpdateRulesetError](src/AmazonGlueDatabrew/Errors/UpdateRulesetError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UpdateRulesetResponse, UpdateRulesetError&gt;&gt; UpdateRulesetAsResult(UpdateRulesetRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2554,6 +3550,30 @@ catch (ApiException<CreateScheduleError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Schedules.CreateScheduleAsResult(new CreateScheduleRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateScheduleResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2572,6 +3592,8 @@ catch (ApiException<CreateScheduleError> ex)
 **OnSuccess**: <code>[CreateScheduleResponse](src/AmazonGlueDatabrew/Models/CreateScheduleResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonGlueDatabrew/Core/Exceptions/ApiException.cs)&lt;[CreateScheduleError](src/AmazonGlueDatabrew/Errors/CreateScheduleError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateScheduleResponse, CreateScheduleError&gt;&gt; CreateScheduleAsResult(CreateScheduleRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2620,6 +3642,30 @@ catch (ApiException<DeleteScheduleError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Schedules.DeleteScheduleAsResult(new DeleteScheduleRequest { Name = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DeleteScheduleResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2638,6 +3684,8 @@ catch (ApiException<DeleteScheduleError> ex)
 **OnSuccess**: <code>[DeleteScheduleResponse](src/AmazonGlueDatabrew/Models/DeleteScheduleResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonGlueDatabrew/Core/Exceptions/ApiException.cs)&lt;[DeleteScheduleError](src/AmazonGlueDatabrew/Errors/DeleteScheduleError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DeleteScheduleResponse, DeleteScheduleError&gt;&gt; DeleteScheduleAsResult(DeleteScheduleRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2689,6 +3737,33 @@ catch (ApiException<DescribeScheduleError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Schedules.DescribeScheduleAsResult(new DescribeScheduleRequest
+{
+    Name = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DescribeScheduleResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2707,6 +3782,8 @@ catch (ApiException<DescribeScheduleError> ex)
 **OnSuccess**: <code>[DescribeScheduleResponse](src/AmazonGlueDatabrew/Models/DescribeScheduleResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonGlueDatabrew/Core/Exceptions/ApiException.cs)&lt;[DescribeScheduleError](src/AmazonGlueDatabrew/Errors/DescribeScheduleError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DescribeScheduleResponse, DescribeScheduleError&gt;&gt; DescribeScheduleAsResult(DescribeScheduleRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2755,6 +3832,30 @@ catch (ApiException<ListSchedulesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Schedules.ListSchedulesAsResult(new ListSchedulesRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListSchedulesResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2773,6 +3874,8 @@ catch (ApiException<ListSchedulesError> ex)
 **OnSuccess**: <code>[ListSchedulesResponse](src/AmazonGlueDatabrew/Models/ListSchedulesResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonGlueDatabrew/Core/Exceptions/ApiException.cs)&lt;[ListSchedulesError](src/AmazonGlueDatabrew/Errors/ListSchedulesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListSchedulesResponse, ListSchedulesError&gt;&gt; ListSchedulesAsResult(ListSchedulesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2821,6 +3924,30 @@ catch (ApiException<UpdateScheduleError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Schedules.UpdateScheduleAsResult(new UpdateScheduleRequest { Name = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UpdateScheduleResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2839,6 +3966,8 @@ catch (ApiException<UpdateScheduleError> ex)
 **OnSuccess**: <code>[UpdateScheduleResponse](src/AmazonGlueDatabrew/Models/UpdateScheduleResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonGlueDatabrew/Core/Exceptions/ApiException.cs)&lt;[UpdateScheduleError](src/AmazonGlueDatabrew/Errors/UpdateScheduleError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UpdateScheduleResponse, UpdateScheduleError&gt;&gt; UpdateScheduleAsResult(UpdateScheduleRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2894,6 +4023,33 @@ catch (ApiException<ListTagsForResourceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Tags.ListTagsForResourceAsResult(new ListTagsForResourceRequest
+{
+    ResourceArn = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListTagsForResourceResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2912,6 +4068,8 @@ catch (ApiException<ListTagsForResourceError> ex)
 **OnSuccess**: <code>[ListTagsForResourceResponse](src/AmazonGlueDatabrew/Models/ListTagsForResourceResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonGlueDatabrew/Core/Exceptions/ApiException.cs)&lt;[ListTagsForResourceError](src/AmazonGlueDatabrew/Errors/ListTagsForResourceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListTagsForResourceResponse, ListTagsForResourceError&gt;&gt; ListTagsForResourceAsResult(ListTagsForResourceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2960,6 +4118,30 @@ catch (ApiException<TagResourceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Tags.TagResourceAsResult(new TagResourceRequest { ResourceArn = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2978,6 +4160,8 @@ catch (ApiException<TagResourceError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonGlueDatabrew/Core/Exceptions/ApiException.cs)&lt;[TagResourceError](src/AmazonGlueDatabrew/Errors/TagResourceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, TagResourceError&gt;&gt; TagResourceAsResult(TagResourceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3030,6 +4214,34 @@ catch (ApiException<UntagResourceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Tags.UntagResourceAsResult(new UntagResourceRequest
+{
+    ResourceArn = "some example string",
+    TagKeys = ["some example string"],
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3048,6 +4260,8 @@ catch (ApiException<UntagResourceError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonGlueDatabrew/Core/Exceptions/ApiException.cs)&lt;[UntagResourceError](src/AmazonGlueDatabrew/Errors/UntagResourceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, UntagResourceError&gt;&gt; UntagResourceAsResult(UntagResourceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>

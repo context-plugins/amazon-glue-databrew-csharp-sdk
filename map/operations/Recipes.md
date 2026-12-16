@@ -12,6 +12,7 @@ Accessor: `client.Recipes` · Source: `src/AmazonGlueDatabrew/Api/Recipes.cs` ·
 - **Signature**: `BatchDeleteRecipeVersion(BatchDeleteRecipeVersionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Name`
 - **Returns**: `BatchDeleteRecipeVersionResponse`
+- **Result**: `Task<ApiResult<BatchDeleteRecipeVersionResponse, BatchDeleteRecipeVersionError>> BatchDeleteRecipeVersionAsResult(BatchDeleteRecipeVersionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<BatchDeleteRecipeVersionError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetConflictException([NotNullWhen(true)] out ConflictException? value)` [409] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -30,6 +31,7 @@ Accessor: `client.Recipes` · Source: `src/AmazonGlueDatabrew/Api/Recipes.cs` ·
 - **Auth**: `options.Sigv4`
 - **Signature**: `CreateRecipe(CreateRecipeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `CreateRecipeResponse`
+- **Result**: `Task<ApiResult<CreateRecipeResponse, CreateRecipeError>> CreateRecipeAsResult(CreateRecipeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateRecipeError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetServiceQuotaExceededException([NotNullWhen(true)] out ServiceQuotaExceededException? value)` [402] · `TryGetConflictException([NotNullWhen(true)] out ConflictException? value)` [409] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -49,6 +51,7 @@ Accessor: `client.Recipes` · Source: `src/AmazonGlueDatabrew/Api/Recipes.cs` ·
 - **Signature**: `DeleteRecipeVersion(DeleteRecipeVersionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Name`, `RecipeVersion`
 - **Returns**: `DeleteRecipeVersionResponse`
+- **Result**: `Task<ApiResult<DeleteRecipeVersionResponse, DeleteRecipeVersionError>> DeleteRecipeVersionAsResult(DeleteRecipeVersionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteRecipeVersionError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetConflictException([NotNullWhen(true)] out ConflictException? value)` [409] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -68,6 +71,7 @@ Accessor: `client.Recipes` · Source: `src/AmazonGlueDatabrew/Api/Recipes.cs` ·
   - required: `Name`
 - **Query params (wire ← C#)**: `recipeVersion` ← `RecipeVersion`
 - **Returns**: `DescribeRecipeResponse`
+- **Result**: `Task<ApiResult<DescribeRecipeResponse, DescribeRecipeError>> DescribeRecipeAsResult(DescribeRecipeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeRecipeError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -85,6 +89,7 @@ Accessor: `client.Recipes` · Source: `src/AmazonGlueDatabrew/Api/Recipes.cs` ·
 - **Signature**: `ListRecipes(ListRecipesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `maxResults` ← `MaxResults`, `nextToken` ← `NextToken`, `recipeVersion` ← `RecipeVersion`
 - **Returns**: `ListRecipesResponse`
+- **Result**: `Task<ApiResult<ListRecipesResponse, ListRecipesError>> ListRecipesAsResult(ListRecipesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListRecipesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -101,6 +106,7 @@ Accessor: `client.Recipes` · Source: `src/AmazonGlueDatabrew/Api/Recipes.cs` ·
 - **Signature**: `PublishRecipe(PublishRecipeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Name`
 - **Returns**: `PublishRecipeResponse`
+- **Result**: `Task<ApiResult<PublishRecipeResponse, PublishRecipeError>> PublishRecipeAsResult(PublishRecipeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PublishRecipeError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetServiceQuotaExceededException([NotNullWhen(true)] out ServiceQuotaExceededException? value)` [402] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -120,6 +126,7 @@ Accessor: `client.Recipes` · Source: `src/AmazonGlueDatabrew/Api/Recipes.cs` ·
 - **Signature**: `UpdateRecipe(UpdateRecipeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Name`
 - **Returns**: `UpdateRecipeResponse`
+- **Result**: `Task<ApiResult<UpdateRecipeResponse, UpdateRecipeError>> UpdateRecipeAsResult(UpdateRecipeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateRecipeError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

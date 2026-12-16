@@ -54,6 +54,32 @@ public sealed class Schedules
             cancellationToken);
 
     /// <summary>
+    /// Create Schedule
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="CreateScheduleResponse"/> of <see cref="CreateScheduleError"/> instance.</returns>
+    /// <remarks>
+    /// Creates a new schedule for one or more DataBrew jobs. Jobs can be run at a specific date and time, or at regular intervals.
+    /// </remarks>
+    public Task<ApiResult<CreateScheduleResponse, CreateScheduleError>> CreateScheduleAsResult(CreateScheduleRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/schedules"),
+            [],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Post,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<CreateScheduleResponse>(),
+            CreateScheduleError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Delete Schedule
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -81,6 +107,32 @@ public sealed class Schedules
             cancellationToken);
 
     /// <summary>
+    /// Delete Schedule
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="DeleteScheduleResponse"/> of <see cref="DeleteScheduleError"/> instance.</returns>
+    /// <remarks>
+    /// Deletes the specified DataBrew schedule.
+    /// </remarks>
+    public Task<ApiResult<DeleteScheduleResponse, DeleteScheduleError>> DeleteScheduleAsResult(DeleteScheduleRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/schedules/{Name}"),
+            [new TemplateParam("Name", request.Name)],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Delete,
+            EmptyBody.Instance,
+            JsonResponse.Create<DeleteScheduleResponse>(),
+            DeleteScheduleError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Describe Schedule
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -95,6 +147,32 @@ public sealed class Schedules
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/schedules/{Name}"),
+            [new TemplateParam("Name", request.Name)],
+            [],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<DescribeScheduleResponse>(),
+            DescribeScheduleError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Describe Schedule
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="DescribeScheduleResponse"/> of <see cref="DescribeScheduleError"/> instance.</returns>
+    /// <remarks>
+    /// Returns the definition of a specific DataBrew schedule.
+    /// </remarks>
+    public Task<ApiResult<DescribeScheduleResponse, DescribeScheduleError>> DescribeScheduleAsResult(DescribeScheduleRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/schedules/{Name}"),
             [new TemplateParam("Name", request.Name)],
             [],
@@ -139,6 +217,36 @@ public sealed class Schedules
             cancellationToken);
 
     /// <summary>
+    /// List Schedules
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ListSchedulesResponse"/> of <see cref="ListSchedulesError"/> instance.</returns>
+    /// <remarks>
+    /// Lists the DataBrew schedules that are defined.
+    /// </remarks>
+    public Task<ApiResult<ListSchedulesResponse, ListSchedulesError>> ListSchedulesAsResult(ListSchedulesRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/schedules"),
+            [],
+            [
+                new Param("jobName", request.JobName),
+                new Param("maxResults", request.MaxResults),
+                new Param("nextToken", request.NextToken),
+            ],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<ListSchedulesResponse>(),
+            ListSchedulesError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Update Schedule
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -153,6 +261,32 @@ public sealed class Schedules
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/schedules/{Name}"),
+            [new TemplateParam("Name", request.Name)],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Put,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<UpdateScheduleResponse>(),
+            UpdateScheduleError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Update Schedule
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="UpdateScheduleResponse"/> of <see cref="UpdateScheduleError"/> instance.</returns>
+    /// <remarks>
+    /// Modifies the definition of an existing DataBrew schedule.
+    /// </remarks>
+    public Task<ApiResult<UpdateScheduleResponse, UpdateScheduleError>> UpdateScheduleAsResult(UpdateScheduleRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/schedules/{Name}"),
             [new TemplateParam("Name", request.Name)],
             [],

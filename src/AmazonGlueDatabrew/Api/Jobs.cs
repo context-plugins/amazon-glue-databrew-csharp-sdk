@@ -54,6 +54,32 @@ public sealed class Jobs
             cancellationToken);
 
     /// <summary>
+    /// Delete Job
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="DeleteJobResponse"/> of <see cref="DeleteJobError"/> instance.</returns>
+    /// <remarks>
+    /// Deletes the specified DataBrew job.
+    /// </remarks>
+    public Task<ApiResult<DeleteJobResponse, DeleteJobError>> DeleteJobAsResult(DeleteJobRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/jobs/{Name}"),
+            [new TemplateParam("Name", request.Name)],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Delete,
+            EmptyBody.Instance,
+            JsonResponse.Create<DeleteJobResponse>(),
+            DeleteJobError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Describe Job
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -68,6 +94,32 @@ public sealed class Jobs
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/jobs/{Name}"),
+            [new TemplateParam("Name", request.Name)],
+            [],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<DescribeJobResponse>(),
+            DescribeJobError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Describe Job
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="DescribeJobResponse"/> of <see cref="DescribeJobError"/> instance.</returns>
+    /// <remarks>
+    /// Returns the definition of a specific DataBrew job.
+    /// </remarks>
+    public Task<ApiResult<DescribeJobResponse, DescribeJobError>> DescribeJobAsResult(DescribeJobRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/jobs/{Name}"),
             [new TemplateParam("Name", request.Name)],
             [],
@@ -108,6 +160,32 @@ public sealed class Jobs
             cancellationToken);
 
     /// <summary>
+    /// Describe Job Run
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="DescribeJobRunResponse"/> of <see cref="DescribeJobRunError"/> instance.</returns>
+    /// <remarks>
+    /// Represents one run of a DataBrew job.
+    /// </remarks>
+    public Task<ApiResult<DescribeJobRunResponse, DescribeJobRunError>> DescribeJobRunAsResult(DescribeJobRunRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/jobs/{Name}/jobRun/{RunId}"),
+            [new TemplateParam("Name", request.Name), new TemplateParam("RunId", request.RunId)],
+            [],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<DescribeJobRunResponse>(),
+            DescribeJobRunError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// List Job Runs
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -122,6 +200,32 @@ public sealed class Jobs
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/jobs/{Name}/jobRuns"),
+            [new TemplateParam("Name", request.Name)],
+            [new Param("maxResults", request.MaxResults), new Param("nextToken", request.NextToken)],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<ListJobRunsResponse>(),
+            ListJobRunsError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// List Job Runs
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ListJobRunsResponse"/> of <see cref="ListJobRunsError"/> instance.</returns>
+    /// <remarks>
+    /// Lists all of the previous runs of a particular DataBrew job.
+    /// </remarks>
+    public Task<ApiResult<ListJobRunsResponse, ListJobRunsError>> ListJobRunsAsResult(ListJobRunsRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/jobs/{Name}/jobRuns"),
             [new TemplateParam("Name", request.Name)],
             [new Param("maxResults", request.MaxResults), new Param("nextToken", request.NextToken)],
@@ -167,6 +271,37 @@ public sealed class Jobs
             cancellationToken);
 
     /// <summary>
+    /// List Jobs
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ListJobsResponse"/> of <see cref="ListJobsError"/> instance.</returns>
+    /// <remarks>
+    /// Lists all of the DataBrew jobs that are defined.
+    /// </remarks>
+    public Task<ApiResult<ListJobsResponse, ListJobsError>> ListJobsAsResult(ListJobsRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/jobs"),
+            [],
+            [
+                new Param("datasetName", request.DatasetName),
+                new Param("maxResults", request.MaxResults),
+                new Param("nextToken", request.NextToken),
+                new Param("projectName", request.ProjectName),
+            ],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<ListJobsResponse>(),
+            ListJobsError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Start Job Run
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -194,6 +329,32 @@ public sealed class Jobs
             cancellationToken);
 
     /// <summary>
+    /// Start Job Run
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="StartJobRunResponse"/> of <see cref="StartJobRunError"/> instance.</returns>
+    /// <remarks>
+    /// Runs a DataBrew job.
+    /// </remarks>
+    public Task<ApiResult<StartJobRunResponse, StartJobRunError>> StartJobRunAsResult(StartJobRunRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/jobs/{Name}/startJobRun"),
+            [new TemplateParam("Name", request.Name)],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Post,
+            EmptyBody.Instance,
+            JsonResponse.Create<StartJobRunResponse>(),
+            StartJobRunError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Stop Job Run
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -208,6 +369,32 @@ public sealed class Jobs
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/jobs/{Name}/jobRun/{RunId}/stopJobRun"),
+            [new TemplateParam("Name", request.Name), new TemplateParam("RunId", request.RunId)],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Post,
+            EmptyBody.Instance,
+            JsonResponse.Create<StopJobRunResponse>(),
+            StopJobRunError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Stop Job Run
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="StopJobRunResponse"/> of <see cref="StopJobRunError"/> instance.</returns>
+    /// <remarks>
+    /// Stops a particular run of a job.
+    /// </remarks>
+    public Task<ApiResult<StopJobRunResponse, StopJobRunError>> StopJobRunAsResult(StopJobRunRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/jobs/{Name}/jobRun/{RunId}/stopJobRun"),
             [new TemplateParam("Name", request.Name), new TemplateParam("RunId", request.RunId)],
             [],

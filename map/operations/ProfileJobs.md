@@ -11,6 +11,7 @@ Accessor: `client.ProfileJobs` · Source: `src/AmazonGlueDatabrew/Api/ProfileJob
 - **Auth**: `options.Sigv4`
 - **Signature**: `CreateProfileJob(CreateProfileJobRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `CreateProfileJobResponse`
+- **Result**: `Task<ApiResult<CreateProfileJobResponse, CreateProfileJobError>> CreateProfileJobAsResult(CreateProfileJobRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateProfileJobError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetServiceQuotaExceededException([NotNullWhen(true)] out ServiceQuotaExceededException? value)` [402] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetConflictException([NotNullWhen(true)] out ConflictException? value)` [409] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -32,6 +33,7 @@ Accessor: `client.ProfileJobs` · Source: `src/AmazonGlueDatabrew/Api/ProfileJob
 - **Signature**: `UpdateProfileJob(UpdateProfileJobRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Name`
 - **Returns**: `UpdateProfileJobResponse`
+- **Result**: `Task<ApiResult<UpdateProfileJobResponse, UpdateProfileJobError>> UpdateProfileJobAsResult(UpdateProfileJobRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateProfileJobError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

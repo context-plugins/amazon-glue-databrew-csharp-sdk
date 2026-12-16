@@ -11,6 +11,7 @@ Accessor: `client.Rulesets` · Source: `src/AmazonGlueDatabrew/Api/Rulesets.cs` 
 - **Auth**: `options.Sigv4`
 - **Signature**: `CreateRuleset(CreateRulesetRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `CreateRulesetResponse`
+- **Result**: `Task<ApiResult<CreateRulesetResponse, CreateRulesetError>> CreateRulesetAsResult(CreateRulesetRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateRulesetError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetServiceQuotaExceededException([NotNullWhen(true)] out ServiceQuotaExceededException? value)` [402] · `TryGetConflictException([NotNullWhen(true)] out ConflictException? value)` [409] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -30,6 +31,7 @@ Accessor: `client.Rulesets` · Source: `src/AmazonGlueDatabrew/Api/Rulesets.cs` 
 - **Signature**: `DeleteRuleset(DeleteRulesetRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Name`
 - **Returns**: `DeleteRulesetResponse`
+- **Result**: `Task<ApiResult<DeleteRulesetResponse, DeleteRulesetError>> DeleteRulesetAsResult(DeleteRulesetRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteRulesetError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetConflictException([NotNullWhen(true)] out ConflictException? value)` [409] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -48,6 +50,7 @@ Accessor: `client.Rulesets` · Source: `src/AmazonGlueDatabrew/Api/Rulesets.cs` 
 - **Signature**: `DescribeRuleset(DescribeRulesetRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Name`
 - **Returns**: `DescribeRulesetResponse`
+- **Result**: `Task<ApiResult<DescribeRulesetResponse, DescribeRulesetError>> DescribeRulesetAsResult(DescribeRulesetRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeRulesetError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -65,6 +68,7 @@ Accessor: `client.Rulesets` · Source: `src/AmazonGlueDatabrew/Api/Rulesets.cs` 
 - **Signature**: `ListRulesets(ListRulesetsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `targetArn` ← `TargetArn`, `maxResults` ← `MaxResults`, `nextToken` ← `NextToken`
 - **Returns**: `ListRulesetsResponse`
+- **Result**: `Task<ApiResult<ListRulesetsResponse, ListRulesetsError>> ListRulesetsAsResult(ListRulesetsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListRulesetsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -82,6 +86,7 @@ Accessor: `client.Rulesets` · Source: `src/AmazonGlueDatabrew/Api/Rulesets.cs` 
 - **Signature**: `UpdateRuleset(UpdateRulesetRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Name`
 - **Returns**: `UpdateRulesetResponse`
+- **Result**: `Task<ApiResult<UpdateRulesetResponse, UpdateRulesetError>> UpdateRulesetAsResult(UpdateRulesetRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateRulesetError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

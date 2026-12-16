@@ -54,6 +54,32 @@ public sealed class Rulesets
             cancellationToken);
 
     /// <summary>
+    /// Create Ruleset
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="CreateRulesetResponse"/> of <see cref="CreateRulesetError"/> instance.</returns>
+    /// <remarks>
+    /// Creates a new ruleset that can be used in a profile job to validate the data quality of a dataset.
+    /// </remarks>
+    public Task<ApiResult<CreateRulesetResponse, CreateRulesetError>> CreateRulesetAsResult(CreateRulesetRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/rulesets"),
+            [],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Post,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<CreateRulesetResponse>(),
+            CreateRulesetError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Delete Ruleset
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -81,6 +107,32 @@ public sealed class Rulesets
             cancellationToken);
 
     /// <summary>
+    /// Delete Ruleset
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="DeleteRulesetResponse"/> of <see cref="DeleteRulesetError"/> instance.</returns>
+    /// <remarks>
+    /// Deletes a ruleset.
+    /// </remarks>
+    public Task<ApiResult<DeleteRulesetResponse, DeleteRulesetError>> DeleteRulesetAsResult(DeleteRulesetRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/rulesets/{Name}"),
+            [new TemplateParam("Name", request.Name)],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Delete,
+            EmptyBody.Instance,
+            JsonResponse.Create<DeleteRulesetResponse>(),
+            DeleteRulesetError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Describe Ruleset
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -95,6 +147,32 @@ public sealed class Rulesets
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/rulesets/{Name}"),
+            [new TemplateParam("Name", request.Name)],
+            [],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<DescribeRulesetResponse>(),
+            DescribeRulesetError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Describe Ruleset
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="DescribeRulesetResponse"/> of <see cref="DescribeRulesetError"/> instance.</returns>
+    /// <remarks>
+    /// Retrieves detailed information about the ruleset.
+    /// </remarks>
+    public Task<ApiResult<DescribeRulesetResponse, DescribeRulesetError>> DescribeRulesetAsResult(DescribeRulesetRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/rulesets/{Name}"),
             [new TemplateParam("Name", request.Name)],
             [],
@@ -139,6 +217,36 @@ public sealed class Rulesets
             cancellationToken);
 
     /// <summary>
+    /// List Rulesets
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ListRulesetsResponse"/> of <see cref="ListRulesetsError"/> instance.</returns>
+    /// <remarks>
+    /// List all rulesets available in the current account or rulesets associated with a specific resource (dataset).
+    /// </remarks>
+    public Task<ApiResult<ListRulesetsResponse, ListRulesetsError>> ListRulesetsAsResult(ListRulesetsRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/rulesets"),
+            [],
+            [
+                new Param("targetArn", request.TargetArn),
+                new Param("maxResults", request.MaxResults),
+                new Param("nextToken", request.NextToken),
+            ],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<ListRulesetsResponse>(),
+            ListRulesetsError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Update Ruleset
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -153,6 +261,32 @@ public sealed class Rulesets
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/rulesets/{Name}"),
+            [new TemplateParam("Name", request.Name)],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Put,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<UpdateRulesetResponse>(),
+            UpdateRulesetError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Update Ruleset
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="UpdateRulesetResponse"/> of <see cref="UpdateRulesetError"/> instance.</returns>
+    /// <remarks>
+    /// Updates specified ruleset.
+    /// </remarks>
+    public Task<ApiResult<UpdateRulesetResponse, UpdateRulesetError>> UpdateRulesetAsResult(UpdateRulesetRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/rulesets/{Name}"),
             [new TemplateParam("Name", request.Name)],
             [],
